@@ -15,6 +15,10 @@ This is a local adaptation of the [HeyGen HyperFrames v0.10.21 skill](https://gi
 - لا تدمج في أي فرع ينشر تلقائيا ولا تنشر الفيديو دون موافقة منفصلة.
 
 ## Local work loop
+
+### Disable CLI telemetry before any command
+Set `HYPERFRAMES_NO_TELEMETRY=1` in the environment of every HyperFrames process before the first invocation, including a status check. For POSIX shells use `export HYPERFRAMES_NO_TELEMETRY=1`; in PowerShell use `$env:HYPERFRAMES_NO_TELEMETRY = '1'`. With that variable set, run `npx hyperframes@0.10.21 telemetry status --json` and continue only if it reports telemetry disabled. If the check fails or is unavailable, do not run any further HyperFrames commands; report the blocker. Keep source media and render local.
+
 1. Plan the scenes and choose landscape or vertical according to the request. Use `index.html` as the root composition, `compositions/` for scenes and `assets/` for local media and fonts.
 2. In a separate video workspace, check Node.js 22.19+ and FFmpeg/FFprobe. Use the pinned CLI `npx hyperframes@0.10.21` only when needed for authorized video work. Do not add it to the site's runtime dependencies. For a new project use `init <dir> --skip-skills` to avoid replacing this skill.
 3. Use `check` and `preview` locally. Inspect the first frame, subtitles, title-safe area, and cuts on a phone-sized preview. Render to MP4 locally when requested and play the output to verify the final duration, audio and text. Keep the editable source alongside the output.
